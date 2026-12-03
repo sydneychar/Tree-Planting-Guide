@@ -407,7 +407,7 @@ minimum temperature"""
         recommendation = "Red Maple"
 
     return Page(state, [
-        "# Zone Recommendations",
+        "🌲 Zone Recommendations",
 
         "\nCurrent Zone: "
         + state.planting_zone,
@@ -443,6 +443,104 @@ def set_zone6(state: State) -> Page:
     """-10°F to 0°F (-23°C to -18°C)"""
     state.planting_zone = "Zone 6"
     return zone_recommendations(state)
+
+@route
+def zone_recommendations(state: State) -> Page:
+    """Displays information about USDA zones and suitable trees."""
+
+    zone_info = ""
+    tree_list = []
+
+    if state.planting_zone == "Zone 4":
+        zone_info = (
+            "Zone 4 experiences very cold winters.\n"
+            "Average annual minimum temperatures range from "
+            "-30°F to -20°F (-34°C to -29°C).\n"
+            "Trees in this zone must be very cold hardy."
+        )
+
+        tree_list = [
+            "River Birch",
+            "White Oak",
+            "Sugar Maple",
+            "American Elm",
+            "Colorado Blue Spruce",
+            "Bald Cypress",
+            "Northern Red Oak",
+            "Silver Maple",
+            "American Sycamore"
+        ]
+
+    elif state.planting_zone == "Zone 5":
+        zone_info = (
+            "Zone 5 has cold winters and moderate growing seasons.\n"
+            "Average annual minimum temperatures range from "
+            "-20°F to -10°F (-29°C to -23°C).\n"
+            "Many deciduous and evergreen trees thrive here."
+        )
+
+        tree_list = [
+            "Red Maple",
+            "White Oak",
+            "River Birch",
+            "Dogwood",
+            "Eastern Redbud",
+            "Sugar Maple",
+            "American Elm",
+            "Tulip Poplar",
+            "Colorado Blue Spruce",
+            "Black Cherry",
+            "Northern Red Oak",
+            "Flowering Crabapple",
+            "Green Ash",
+            "American Sycamore"
+        ]
+
+    else:  # Zone 6
+        zone_info = (
+            "Zone 6 has milder winters than Zones 4 and 5.\n"
+            "Average annual minimum temperatures range from "
+            "-10°F to 0°F (-23°C to -18°C).\n"
+            "Many ornamental and flowering trees grow well in this zone."
+        )
+
+        tree_list = [
+            "Red Maple",
+            "Dogwood",
+            "Eastern Redbud",
+            "Tulip Poplar",
+            "Southern Magnolia",
+            "Japanese Maple",
+            "Weeping Willow",
+            "Bald Cypress",
+            "Black Cherry",
+            "Silver Maple",
+            "Flowering Crabapple",
+            "Green Ash"
+        ]
+
+    content = [
+        "# Planting Zones",
+
+        "\nCurrent Zone: " + state.planting_zone,
+
+        "\n\n" + zone_info,
+
+        "\n\nTrees that grow well in this zone:\n"
+    ]
+
+   
+    for tree in tree_list:
+        content.append(tree + "\n")
+
+    content.extend([
+        Button("Zone 4", set_zone4),
+        Button("Zone 5", set_zone5),
+        Button("Zone 6", set_zone6),
+        Button("Home", index)
+    ])
+
+    return Page(state, content)
 
 
 start_server(State( "","","Zone 5",0,START_TREES))
