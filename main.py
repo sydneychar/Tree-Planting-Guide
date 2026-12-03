@@ -62,7 +62,7 @@ def index(state: State) -> Page:
     return Page(state, [
         Header("Welcome to the Tree Planting Guide"),
 
-        Header("learn how to plant a tree properly!"),
+        Header("Learn how to plant a tree properly!"),
 
         "Explore different tree species, planting instructions, "
         "care tips, and USDA planting zones.",
@@ -79,10 +79,10 @@ def index(state: State) -> Page:
 def tree_library(state: State) -> Page:
     """displays all 20 trees available in tree library"""
     content = [
-        " 🌲 Tree Library\n"
+        Header(" 🌲 Tree Library\n")
     ]
 
-    # LOOP REQUIREMENT
+    
     for tree in state.trees:
         content.append(tree.name + "\n")
 
@@ -269,7 +269,7 @@ def tree_info(state: State) -> Page:
         favorite_text = "Yes"
 
     return Page(state, [
-        " 🌲 Tree Information",
+        Header(" 🌲 Tree Information"),
 
         "\nName: " + tree.name,
         "\nSunlight: " + tree.sunlight,
@@ -296,7 +296,7 @@ def tree_info(state: State) -> Page:
 def planting_instructions(state: State) -> Page:
     """ displays general instructions for selected tree"""
     return Page(state, [
-        "# Planting Instructions",
+        Header(" Planting Instructions"),
 
         "\n1. Dig a hole twice as wide as the root ball.",
 
@@ -316,7 +316,7 @@ def planting_instructions(state: State) -> Page:
 def care_tips(state: State) -> Page:
     """Displays basic care and maintenance tips for trees"""
     return Page(state, [
-        " 🌲 Care Tips",
+        Header(" 🌲 Care Tips"),
 
         "\n• Water regularly",
         "\n• Keep weeds away",
@@ -369,7 +369,7 @@ def favorites(state: State) -> Page:
 favorites"""
 
     content = [
-        " 🌲 Favorite Trees",
+        Header(" 🌲 Favorite Trees"),
 
         "\nFavorites Count: "
         + str(state.favorites_count) + "\n"]
@@ -410,7 +410,7 @@ minimum temperature"""
         recommendation = "Red Maple"
 
     return Page(state, [
-        "🌲 Zone Recommendations",
+        Header("🌲 Zone Recommendations"),
 
         "\nCurrent Zone: "
         + state.planting_zone,
@@ -523,7 +523,7 @@ def zone_recommendations(state: State) -> Page:
         ]
 
     content = [
-        "# Planting Zones",
+        Header(" 🌲 Planting Zones"),
 
         "\nCurrent Zone: " + state.planting_zone,
 
