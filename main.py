@@ -22,6 +22,7 @@ class State:
     planting_zone: str
     favorites_count: int
     trees: list[Tree]
+    garden_notes: str
 
 
 
@@ -71,8 +72,8 @@ def index(state: State) -> Page:
 
         Button("Tree Library", tree_library),
         Button("Favorites", favorites),
-        Button("Zone Recommendations", zone_recommendations)
-    ])
+        Button("Zone Recommendations", zone_recommendations),
+        Button("Garden Notes", garden_notes)])
 
 
 @route
@@ -545,5 +546,25 @@ def zone_recommendations(state: State) -> Page:
 
     return Page(state, content)
 
+@route
+def garden_notes(state: State) -> Page:
+    return Page(state, [
+        Header("Garden Notes"),
 
-start_server(State( "","","Zone 5",0,START_TREES))
+        "Enter notes about your garden:",
+
+        TextArea("garden_notes"),
+
+        "Enter your favorite tree:",
+
+        TextBox("favorite_tree"),
+
+        "Are you a beginner gardener?",
+
+        CheckBox("beginner_gardener"),
+
+        Button("Home", index)
+    ])
+
+
+start_server(State("","","Zone 5",0,START_TREES,""))
