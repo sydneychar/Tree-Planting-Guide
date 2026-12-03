@@ -456,10 +456,10 @@ def zone_recommendations(state: State) -> Page:
 
     if state.planting_zone == "Zone 4":
         zone_info = (
-            "Zone 4 experiences very cold winters.\n"
-            "Average annual minimum temperatures range from "
+            "🌳Zone 4 experiences very cold winters.\n"
+            "🌳Average annual minimum temperatures range from "
             "-30°F to -20°F (-34°C to -29°C).\n"
-            "Trees in this zone must be very cold hardy."
+            "🌳Trees in this zone must be very cold hardy."
         )
 
         tree_list = [
@@ -476,10 +476,10 @@ def zone_recommendations(state: State) -> Page:
 
     elif state.planting_zone == "Zone 5":
         zone_info = (
-            "Zone 5 has cold winters and moderate growing seasons.\n"
-            "Average annual minimum temperatures range from "
+            "🌳Zone 5 has cold winters and moderate growing seasons.\n"
+            "🌳Average annual minimum temperatures range from "
             "-20°F to -10°F (-29°C to -23°C).\n"
-            "Many deciduous and evergreen trees thrive here."
+            "🌳Many deciduous and evergreen trees thrive here."
         )
 
         tree_list = [
@@ -501,10 +501,10 @@ def zone_recommendations(state: State) -> Page:
 
     else:  # Zone 6
         zone_info = (
-            "Zone 6 has milder winters than Zones 4 and 5.\n"
-            "Average annual minimum temperatures range from "
+            "🌳Zone 6 has milder winters than Zones 4 and 5.\n"
+            "🌳Average annual minimum temperatures range from "
             "-10°F to 0°F (-23°C to -18°C).\n"
-            "Many ornamental and flowering trees grow well in this zone."
+            "🌳Many ornamental and flowering trees grow well in this zone."
         )
 
         tree_list = [
