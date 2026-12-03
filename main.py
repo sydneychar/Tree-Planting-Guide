@@ -60,11 +60,14 @@ def find_tree(state: State):
 def index(state: State) -> Page:
     """displays the home page and main navigation menu"""
     return Page(state, [
-        "Welcome to the Tree Planting Guide,",
+        Header("Welcome to the Tree Planting Guide"),
 
-        "learn how to plant a tree properly!",
+        Header("learn how to plant a tree properly!"),
 
-        "Click 'Tree Library' to start learning",
+        "Explore different tree species, planting instructions, "
+        "care tips, and USDA planting zones.",
+        
+        HorizontalRule(),
 
         Button("Tree Library", tree_library),
         Button("Favorites", favorites),
